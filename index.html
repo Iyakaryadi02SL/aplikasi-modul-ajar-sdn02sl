@@ -1,0 +1,177 @@
+CP_ATP = {
+    "IPAS": {
+        "A": {
+            "CP": "Peserta didik mengenal diri, lingkungan sekitar, dan fenomena alam sederhana.",
+            "ATP": "Mengamati makhluk hidup, benda, dan peristiwa di sekitar rumah dan sekolah."
+        },
+        "B": {
+            "CP": "Peserta didik memahami hubungan sebab akibat fenomena alam dan sosial.",
+            "ATP": "Mengidentifikasi perubahan lingkungan dan peran manusia."
+        },
+        "C": {
+            "CP": "Peserta didik menganalisis fenomena alam dan sosial secara sederhana.",
+            "ATP": "Menganalisis keterkaitan manusia, lingkungan, dan teknologi."
+        }
+    },
+
+    "Matematika": {
+        "A": {
+            "CP": "Peserta didik memahami bilangan dan operasi hitung dasar.",
+            "ATP": "Membilang, menjumlah, dan mengurang benda konkret."
+        },
+        "B": {
+            "CP": "Peserta didik menyelesaikan masalah matematika kontekstual.",
+            "ATP": "Operasi hitung, pengukuran, dan bangun datar."
+        },
+        "C": {
+            "CP": "Peserta didik bernalar dan memecahkan masalah matematis.",
+            "ATP": "Pecahan, bangun ruang, dan pengolahan data."
+        }
+    },
+
+    "Pendidikan Pancasila": {
+        "A": {
+            "CP": "Peserta didik mengenal nilai Pancasila dalam kehidupan sehari-hari.",
+            "ATP": "Aturan, sopan santun, dan hidup rukun."
+        },
+        "B": {
+            "CP": "Peserta didik menerapkan nilai Pancasila dalam lingkungan sosial.",
+            "ATP": "Hak dan kewajiban, musyawarah."
+        },
+        "C": {
+            "CP": "Peserta didik menunjukkan sikap kewargaan yang bertanggung jawab.",
+            "ATP": "Persatuan, keberagaman, dan demokrasi sederhana."
+        }
+    },
+
+    "Bahasa Indonesia": {
+        "A": {
+            "CP": "Peserta didik berkomunikasi lisan dan tulis secara sederhana.",
+            "ATP": "Menyimak dan membaca teks pendek."
+        },
+        "B": {
+            "CP": "Peserta didik memahami berbagai jenis teks.",
+            "ATP": "Menulis dan menyampaikan gagasan."
+        },
+        "C": {
+            "CP": "Peserta didik menganalisis informasi dan teks.",
+            "ATP": "Menyusun teks informatif dan naratif."
+        }
+    },
+
+    "Bahasa Inggris": {
+        "A": {
+            "CP": "Peserta didik memahami ungkapan bahasa Inggris dasar.",
+            "ATP": "Greeting, numbers, colors."
+        },
+        "B": {
+            "CP": "Peserta didik menggunakan bahasa Inggris sederhana.",
+            "ATP": "Daily activities dan instructions."
+        },
+        "C": {
+            "CP": "Peserta didik berkomunikasi sederhana secara lisan dan tulis.",
+            "ATP": "Descriptive dan simple conversation."
+        }
+    },
+
+    "Seni Budaya": {
+        "A": {
+            "CP": "Peserta didik mengekspresikan diri melalui seni.",
+            "ATP": "Menggambar, bernyanyi, dan bergerak."
+        },
+        "B": {
+            "CP": "Peserta didik menciptakan karya seni sederhana.",
+            "ATP": "Eksplorasi unsur seni."
+        },
+        "C": {
+            "CP": "Peserta didik mengapresiasi dan menciptakan karya seni.",
+            "ATP": "Pameran dan pertunjukan sederhana."
+        }
+    }
+}
+import tkinter as tk
+from tkinter import ttk
+
+def fase_dari_kelas(kelas):
+    if kelas in ["1", "2"]:
+        return "A"
+    elif kelas in ["3", "4"]:
+        return "B"
+    else:
+        return "C"
+
+def buat_modul():
+    kelas = cmb_kelas.get()
+    fase = fase_dari_kelas(kelas)
+    mapel = cmb_mapel.get()
+
+    cp = CP_ATP[mapel][fase]["CP"]
+    atp = CP_ATP[mapel][fase]["ATP"]
+
+    modul = f"""
+MODUL AJAR KURIKULUM MERDEKA – SD
+
+A. IDENTITAS
+Sekolah          : {ent_sekolah.get()}
+Mata Pelajaran   : {mapel}
+Kelas / Fase     : {kelas} / Fase {fase}
+Tahun Pelajaran  : {ent_tahun.get()}
+Guru             : {ent_guru.get()} (NIP {ent_nip_guru.get()})
+
+B. CAPAIAN PEMBELAJARAN
+{cp}
+
+C. ALUR TUJUAN PEMBELAJARAN
+{atp}
+
+D. TUJUAN PEMBELAJARAN
+Peserta didik mampu mencapai kompetensi sesuai CP dan ATP.
+
+E. PROFIL PELAJAR PANCASILA
+Beriman, Mandiri, Bernalar Kritis, Gotong Royong, Kreatif.
+
+F. SARANA & PRASARANA
+Buku teks, LKPD, media pembelajaran.
+
+G. KEGIATAN PEMBELAJARAN
+Pendahuluan – Inti – Penutup
+
+H. ASESMEN
+Diagnostik, Formatif, Sumatif
+
+I. REFLEKSI
+Guru dan Peserta Didik
+
+J. PENGESAHAN
+Guru              : {ent_guru.get()}
+Kepala Sekolah    : {ent_kepsek.get()} (NIP {ent_nip_kepsek.get()})
+"""
+
+    txt.delete("1.0", tk.END)
+    txt.insert(tk.END, modul)
+
+root = tk.Tk()
+root.title("Generator Modul Ajar SD – Kurikulum Merdeka")
+
+for lbl in ["Nama Sekolah","Tahun Pelajaran","Nama Guru","NIP Guru","Nama Kepala Sekolah","NIP Kepala Sekolah"]:
+    tk.Label(root, text=lbl).pack()
+
+ent_sekolah = tk.Entry(root); ent_sekolah.pack()
+ent_tahun = tk.Entry(root); ent_tahun.pack()
+ent_guru = tk.Entry(root); ent_guru.pack()
+ent_nip_guru = tk.Entry(root); ent_nip_guru.pack()
+ent_kepsek = tk.Entry(root); ent_kepsek.pack()
+ent_nip_kepsek = tk.Entry(root); ent_nip_kepsek.pack()
+
+cmb_mapel = ttk.Combobox(root, values=list(CP_ATP.keys()))
+cmb_mapel.pack(); cmb_mapel.current(0)
+
+cmb_kelas = ttk.Combobox(root, values=["1","2","3","4","5","6"])
+cmb_kelas.pack(); cmb_kelas.current(0)
+
+tk.Button(root, text="Buat Modul Ajar", command=buat_modul).pack()
+
+txt = tk.Text(root, height=30)
+txt.pack()
+
+root.mainloop()
